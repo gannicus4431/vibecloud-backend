@@ -1,0 +1,54 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# Environment variables
+.env
+.env.*
+!.env.example   # keep an example for contributors
+
+# Logs
+*.log
+*.out
+*.err
+
+# Byte-compiled / cache
+*.sqlite3
+*.db
+*.sqlite
+*.pkl
+
+# Coverage / testing
+.coverage
+.coverage.*
+.cache
+pytest_cache/
+htmlcov/
+.tox/
+.mypy_cache/
+.pytest_cache/
+.dmypy.json
+.pyre/
+
+# IDE / editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*.bak
+
+# OS files
+.DS_Store
+Thumbs.db

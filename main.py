@@ -1,0 +1,27 @@
+#main.py
+from fastapi import FastAPI, Depends
+from fastapi.middleware.cors import CORSMiddleware
+from auth import get_current_user
+
+app = FastAPI()
+
+origins = [
+    "http://localhost:3000", 
+    "http://127.0.0.1:3000",
+]
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins,
+    allow_credentials=True,
+    allow_methods=["*"],  
+    allow_headers=["*"],  
+)
+ 
+@app.get("/")
+def read_root():
+    return {"message": "Welcome to VibeCloud Backend 🚀"}
+
+@app.get("/protected")
+def protected_route(user: dict = Depends(get_current_user)):
+    return {"message": "This is protected", "user": user}
